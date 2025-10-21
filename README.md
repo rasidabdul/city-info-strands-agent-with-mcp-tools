@@ -1,6 +1,6 @@
 # Weather & City Population Strands Agent with Custom MCP Tools
 
-A Strands AI agent powered by OpenAI that combines custom MCP (Model Context Protocol) tools to provide weather forecasts, weather alerts, and worldwide city population information.
+A **Strands AI Agent** that demonstrates how to build an intelligent assistant using OpenAI models with custom MCP (Model Context Protocol) tools. This project combines weather forecasting, weather alerts, and worldwide city population information into a single conversational agent.
 
 ## Features
 
@@ -19,11 +19,33 @@ A Strands AI agent powered by OpenAI that combines custom MCP (Model Context Pro
 
 ## Architecture
 
+### Key Components
+
+**1. Main Agent** (`city_population_weather_strand_agent.py`)
+- Uses OpenAI's GPT-4o model via Strands SDK
+- Interactive CLI interface for conversational queries
+- Connects to multiple MCP tool servers simultaneously
+- Suppresses verbose logging for clean user experience
+
+**2. Custom MCP Tools** (in `tools/` directory)
+
+**Weather Tool** (`tools/tool_weather.py`):
+- `get_forecast()` - Fetches weather forecasts using latitude/longitude coordinates
+- `get_alerts()` - Retrieves active weather alerts by US state code
+- Data source: US National Weather Service API (free, no API key required)
+
+**City Population Tool** (`tools/tool_city_population.py`):
+- `get_city_population()` - Gets population for any city worldwide with optional country filtering
+- `compare_city_populations()` - Compares populations between two cities
+- Data source: OpenDataSoft GeoNames API (free, no API key required)
+
+### Design Patterns
+
 This project demonstrates:
-- Creating custom MCP server tools using FastMCP
-- Connecting multiple MCP clients to a single Strands Agent
-- Tool discovery and automatic integration
-- Async tool execution with external API calls
+- **MCP Pattern**: Each tool runs as an independent FastMCP server subprocess
+- **Agent Integration**: Main agent creates MCP clients that connect via stdio communication
+- **Tool Discovery**: Tools are automatically discovered and made available to the AI model
+- **Async Execution**: All external API calls use async/await for optimal performance
 
 ## Installation
 
@@ -124,17 +146,46 @@ weather-strands-agent-with-custom-mcp-tool/
 
 ## How It Works
 
+### Execution Flow
+
+1. **User Query**: User asks a question (e.g., "What's Tokyo's population?")
+2. **AI Processing**: GPT-4o analyzes the query and decides which tool(s) to call
+3. **Tool Execution**: MCP clients execute the appropriate tool functions via stdio communication
+4. **Data Retrieval**: Tools make async API calls to external data sources
+5. **Response Formatting**: Results are returned and formatted into a natural language response
+6. **Clean Display**: Custom handler suppresses verbose logging and shows only the final answer
+
+### Technical Flow
+
 1. **MCP Server Tools**: Each tool is a FastMCP server that runs as a subprocess
 2. **MCP Clients**: The main agent creates MCP clients to connect to each tool server via stdio
 3. **Tool Discovery**: Tools are automatically discovered and made available to the agent
 4. **Agent Execution**: The OpenAI model decides which tools to call based on user queries
-5. **Clean Output**: A custom response handler ensures only final answers are displayed
+5. **Async Processing**: All external API calls use async/await for optimal performance
 
 ## API Requirements
 
 - **OpenAI API Key**: Required for the agent model (set in `.env`)
 - **Weather Data**: Uses the free US National Weather Service API (no key required)
 - **Population Data**: Uses the free OpenDataSoft public API (no key required)
+
+## Tech Stack
+
+- **Python**: Core programming language
+- **Strands Agents SDK**: Framework for building AI agents
+- **OpenAI API**: GPT-4o model for natural language processing
+- **FastMCP**: Library for creating MCP server tools
+- **httpx**: Async HTTP client for external API calls
+- **MCP (Model Context Protocol)**: Standard for tool integration with AI agents
+
+## Use Cases
+
+This project is ideal for:
+- Learning how to build modular AI agents with reusable tool components
+- Understanding MCP (Model Context Protocol) implementation
+- Creating conversational interfaces for data retrieval
+- Combining multiple data sources into a single AI assistant
+- Building production-ready AI tools with clean separation of concerns
 
 ## License
 

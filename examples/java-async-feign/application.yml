@@ -1,0 +1,24 @@
+# Application configuration for async Feign client example
+
+server:
+  port: 8080
+
+# User API configuration
+user:
+  api:
+    url: https://jsonplaceholder.typicode.com  # Example API endpoint
+
+# Feign client configuration
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 5000
+        readTimeout: 5000
+        loggerLevel: basic
+
+# Logging configuration
+logging:
+  level:
+    com.example.async: DEBUG
+    feign: DEBUG
